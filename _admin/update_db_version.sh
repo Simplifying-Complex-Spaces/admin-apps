@@ -1,6 +1,7 @@
 #!/bin/bash
-search_location="./"
-db_param_file_name='convenience_routines'
+notebook_dir="./notebooks/"
+data_dir="./_data/"
+param_file_prefix='convenience_routines'
 logging_enabled=1
 
 # We're expecting exacly one parameter, the name of the database, and
@@ -14,17 +15,18 @@ elif [[ ${1} != *.db ]]; then
 fi
 
 # Get the md5 checksum of the database file; it's in the first field of output
-my_sum=`md5sum  ${1} | cut -d ' ' -f1` 
+echo ${data_dir}${1}
+my_sum=`md5sum  ${data_dir}${1} | cut -d ' ' -f1` 
 
 if [[ ${logging_enabled} -eq 1 ]]; then 
   printf "Database name is %s and hash is %s \\n" ${1} ${my_sum}
 fi
 
-# Get the file with db information and cast the result as an array
-db_param_files=(`ls ${search_location}${db_param_file_name}*`)
+# Get the files with db information and cast the result as an array
+db_param_files=(`ls ${notebook_dir}${param_file_prefix}*`)
 printf 'db_param_files: %s\n' "${db_param_files[@]}"
 
-# Iterate through each file that startswith the db_param_file_name
+# Iterate through each file that startswith the param_file_prefix
 for my_file in "${db_param_files[@]}"
 do
   printf "\tProcessing %s\\n" ${my_file} 
