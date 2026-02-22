@@ -4,10 +4,10 @@ import hashlib as hl
 import sqlite3 as sq
 import os
 
+db_path = '../_data/'
+db_url = 'https://storage.googleapis.com/housing-inventory-storage.simplifyingcomplexspaces.com/'
 db_name = '20250524_gate_drop.db'
 md5_val = 'f8702809c5f5ade41cbb352accd5653b'
-db_path = '../../_data/'
-db_url = 'https://storage.googleapis.com/housing-inventory-storage.simplifyingcomplexspaces.com/'
 
 
 def compute_md5_hash(t_path: str) -> str:
@@ -29,7 +29,7 @@ def get_and_check_db_file(local_filename=db_path + db_name,
     """
     # print('\nFrom convenience routine, Working Directory is:\t' + str(pl.Path.cwd()))
     # print('\nFrom convenience routine,  local file name is:\t' + local_filename + ' and pl.Path version is:\t' +
-    #      str(pl.Path(local_filename)) + '\n')
+    #     str(pl.Path(local_filename)) + '\n')
 
     if not pl.Path(local_filename).exists():
         urlretrieve(full_url, local_filename)
@@ -73,6 +73,6 @@ def close_connection(db_conn: sq.Connection) -> None:
 if __name__ == "__main__":
     # change the working directory to the Jupyter_Notebooks directory which is the same context the
     # the Jupyter Notebooks and foundational iPython are executing from; this enables the relative pathing to work the same
-    os.chdir( '..')
+    os.chdir('')
     print('Working Directory:\t' + str(os.getcwd()))
     get_and_check_db_file()
