@@ -3,7 +3,8 @@ notebook_dir="./notebooks/"
 param_file_prefix='convenience_routines'
 logging_enabled=1
 
-# We're expecting exactly one parameter, the name of the database, and that it ends in .db
+# We're expecting exactly one parameter, the name of the database,
+# and that it ends in .db
 if [[ "${#}" -ne 1 ]]; then
   echo "Usage: update_hash.sh db_name.db"
   exit 0 
@@ -15,7 +16,7 @@ fi
 # Get the md5 checksum of the database file; it's in the first field of output
 my_sum=$(md5sum "${1}" | cut -d ' ' -f1)
 
-# Get just the name of the database
+# Get just the name of the database by trimming off the path
 db_name=$(basename "${1}")
 echo "${db_name}"
 
@@ -33,7 +34,7 @@ if [[ ${logging_enabled} -eq 1 ]]; then
   printf "\n\n"
 fi
 
-# Iterate through each file that startswith the param_file_prefix
+# Iterate through each file that starts with the param_file_prefix
 for my_file in "${db_param_files[@]}"
 do
   if [[ ${logging_enabled} -eq 1 ]]; then 
