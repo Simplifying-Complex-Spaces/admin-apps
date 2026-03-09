@@ -42,16 +42,20 @@ do
   fi 
   
   if [[ ${my_file} =~ py$ ]]; then
-    # Handle the Python pattern
+    # Handle the Python helper file
+    # Update the database name
     sed "s/db_name = .*/db_name = '${db_name}'/g" "${my_file}" > "${my_file}_tmp1"
+    # Update the checksum
     sed "s/md5_val = .*/md5_val = '${my_sum}'/g" "${my_file}_tmp1" > "${my_file}_tmp2"
     mv "${my_file}_tmp2" "${my_file}"
     rm "${my_file}_tmp1"
   fi
 
   if [[ ${my_file} =~ R$ ]]; then
-    # Handle the Python pattern
+    # Handle the R helper file
+    # Update the database name
     sed "s/db_name <- .*/db_name <- '${db_name}'/g" "${my_file}" > "${my_file}_tmp1"
+    # Update the checksum
     sed "s/md5_val <- .*/md5_val <- '${my_sum}'/g" "${my_file}_tmp1" > "${my_file}_tmp2"
     mv "${my_file}_tmp2" "${my_file}"
     rm "${my_file}_tmp1"
