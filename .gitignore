@@ -197,5 +197,6 @@ fabric.properties
 # Testing Notebooks are excluded from this repo
 notebooks/*.py
 notebooks/*.R
+staging_commnads.md
 
 *.swp
