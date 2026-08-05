@@ -194,4 +194,8 @@ fabric.properties
 # Databases
 *.db
 
+# Testing Notebooks are excluded from this repo
+notebooks/*.py
+notebooks/*.R
+
 *.swp
